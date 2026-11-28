@@ -13,5 +13,6 @@ variable "on_call_email" {
 }
 
 variable "model_id" {
-  type = string
+  type        = string
+  default     = "au.anthropic.claude-haiku-5-5"
 }

@@ -1,0 +1,69 @@
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to AWS using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::650694420923:role/edrina-stratacase-github-actions-role
+          aws-region: ap-southeast-2
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: stratacase
+          IMAGE_TAG: ${{ github.sha }}
+        run: docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+
+      - name: Push image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: stratacase
+          IMAGE_TAG: ${{ github.sha }}
+        run: docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Initialise Terraform
+        working-directory: ./terraform
+        run: terraform init
+
+      - name: Register new task definition revision and update ECS service
+        working-directory: ./terraform
+        env:
+          TF_VAR_image_tag: ${{ github.sha }}
+        run: terraform apply -auto-approve
+
+      - name: Wait for ECS service stability
+        run: |
+          aws ecs wait services-stable \
+            --cluster edrina-stratacase-ecs-cluster \
+            --services edrina-stratacase-ecs-service \
+            --region ap-southeast-2
+
+      - name: Smoke test
+        run: |
+          ALB_DNS=$(terraform -chdir=./terraform output -raw alb_dns_name)
+          STATUS=$(curl -sS -o /dev/null -w "%{http_code}" "http://${ALB_DNS}/health")
+
+          if [ "$STATUS" != "200" ]; then
+            echo "Smoke test failed: expected HTTP 200, but received HTTP $STATUS."
+            exit 1
+          fi

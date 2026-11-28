@@ -288,17 +288,11 @@ resource "aws_iam_role_policy" "github_actions" {
           "s3:CreateBucket",
           "s3:DeleteBucket",
           "s3:ListBucket",
-          "s3:GetBucketLocation",
-          "s3:GetBucketAcl",
-          "s3:GetBucketCORS",
-          "s3:GetBucketWebsite",
-	  "s3:GetBucketVersioning",
+          "s3:Get*",
           "s3:PutBucketVersioning",
           "s3:GetEncryptionConfiguration",
           "s3:PutEncryptionConfiguration",
-          "s3:GetBucketPublicAccessBlock",
           "s3:PutBucketPublicAccessBlock",
-          "s3:GetBucketPolicy",
           "s3:PutBucketPolicy",
           "s3:DeleteBucketPolicy"
         ]

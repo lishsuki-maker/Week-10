@@ -23,7 +23,7 @@ provider "aws" {
 
 module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 6.27.0"
+  version = "~> 6.9.0"
 
   name = "edrina-stratacase-vpc"
   cidr = var.vpc_cidr
@@ -88,10 +88,10 @@ resource "aws_security_group" "ecs" {
 }
 
 resource "aws_lb" "stratacase" {
-  name            = "edrina-stratacase-lb"
+  name               = "edrina-stratacase-lb"
   load_balancer_type = "application"
-  security_groups = [aws_security_group.alb.id]
-  subnets         = module.vpc.public_subnets
+  security_groups    = [aws_security_group.alb.id]
+  subnets            = module.vpc.public_subnets
 }
 
 resource "aws_lb_target_group" "stratacase" {
@@ -149,7 +149,7 @@ resource "aws_cloudwatch_log_group" "stratacase" {
   name              = "/ecs/stratacase"
   retention_in_days = 7
 }
- 
+
 resource "aws_ecs_task_definition" "stratacase" {
   family                   = "edrina-stratacase"
   requires_compatibilities = ["FARGATE"]
@@ -439,7 +439,7 @@ resource "aws_bedrockagent_data_source" "runbooks" {
 }
 
 resource "aws_sns_topic" "triage" {
-  name = "edrina-stratacase-triage" 
+  name = "edrina-stratacase-triage"
 }
 
 resource "aws_sns_topic_subscription" "triage" {
@@ -453,11 +453,11 @@ resource "aws_iam_role" "lambda_execution" {
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
- 
+
     Statement = [{
       Effect = "Allow"
- 
-    Principal = {
+
+      Principal = {
         Service = "lambda.amazonaws.com"
       }
 
@@ -510,9 +510,9 @@ resource "aws_iam_role_policy" "lambda_permissions" {
 resource "aws_lambda_function" "triage" {
   function_name = "stratacase-triage"
   role          = aws_iam_role.lambda_execution.arn
-  
-  runtime       = "python3.12"
-  handler       = "triage.handler"
+
+  runtime = "python3.12"
+  handler = "triage.handler"
 
   filename         = "lambda/triage.zip"
   source_code_hash = filebase64sha256("lambda/triage.zip")
@@ -535,11 +535,11 @@ resource "aws_lambda_function" "triage" {
 data "aws_caller_identity" "current" {}
 
 resource "aws_lambda_permission" "cloudwatch_logs" {
-  statement_id   = "AllowInvokeFromCloudWatchLogs"
-  action         = "lambda:InvokeFunction"
-  function_name  = aws_lambda_function.triage.function_name
-  principal      = "logs.amazonaws.com"
-  source_arn     = "${aws_cloudwatch_log_group.stratacase.arn}:*"
+  statement_id  = "AllowInvokeFromCloudWatchLogs"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.triage.function_name
+  principal     = "logs.amazonaws.com"
+  source_arn    = "${aws_cloudwatch_log_group.stratacase.arn}:*"
 }
 
 resource "aws_cloudwatch_log_subscription_filter" "stratacase" {

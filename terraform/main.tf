@@ -239,7 +239,7 @@ resource "aws_iam_role" "github_actions" {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         }
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:lishsuki-maker/Week-10:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "repo:lishsuki-maker@260904600/Week-10@1475113730:ref:refs/heads/main" 
         }
       }
     }]

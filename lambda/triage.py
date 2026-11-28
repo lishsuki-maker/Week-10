@@ -67,7 +67,7 @@ def get_log_context(request_id, error_type):
     error_count = 0
 
     if count_log_lines:
-        error_count = int(count_logs_lines[0][0]["value"])
+        error_count = int(count_log_lines[0][0]["value"])
 
     return {
         "log_lines_with_same_request_id": log_lines,

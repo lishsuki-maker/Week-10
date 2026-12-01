@@ -60,4 +60,4 @@ A database timeout likely occurs because the initial connection to the database 
 
 ## Severity
 
-P2 -  Database timeouts can prevent clients from retrieving details about their court matters. 
+P2 - Database timeouts can prevent clients from retrieving details about their court matters. 

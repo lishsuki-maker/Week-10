@@ -16,12 +16,14 @@ bedrock_agent = boto3.client("bedrock-agent-runtime")
 bedrock = boto3.client("bedrock-runtime")
 sns = boto3.client("sns")
 
+
 def decode_log_event(event):
     compressed_data = base64.b64decode(event["awslogs"]["data"])
     uncompressed_data = gzip.decompress(compressed_data)
     payload = json.loads(uncompressed_data)
 
     return payload
+
 
 def get_log_context(request_id, error_type):
     start = int(time.time()) - 600
@@ -31,18 +33,24 @@ def get_log_context(request_id, error_type):
         logGroupName=LOG_GROUP,
         startTime=start,
         endTime=end,
-        queryString=f'fields @timestamp, @message | filter request_id = "{request_id}"'
+        queryString=(
+            f'fields @timestamp, @message '
+            f'| filter request_id = "{request_id}"'
+        )
     )
 
     count_query_response = logs.start_query(
         logGroupName=LOG_GROUP,
         startTime=start,
         endTime=end,
-        queryString=f'filter error_type = "{error_type}" | stats count(*) as error_count'
+        queryString=(
+            f'filter error_type = "{error_type}" '
+            f'| stats count(*) as error_count'
+        )
     )
 
     query_id = query_response["queryId"]
-    
+
     while True:
         log_response = logs.get_query_results(queryId=query_id)
 
@@ -50,20 +58,32 @@ def get_log_context(request_id, error_type):
             log_lines = log_response["results"]
             break
 
+        if log_response["status"] in ["Failed", "Cancelled", "Timeout"]:
+            raise RuntimeError(
+                f"CloudWatch log query failed: {log_response['status']}"
+            )
+
         time.sleep(1)
 
-
     count_query_id = count_query_response["queryId"]
-    
+
     while True:
-        count_log_response = logs.get_query_results(queryId=count_query_id)
+        count_log_response = logs.get_query_results(
+            queryId=count_query_id
+        )
 
         if count_log_response["status"] == "Complete":
             count_log_lines = count_log_response["results"]
             break
 
+        if count_log_response["status"] in ["Failed", "Cancelled", "Timeout"]:
+            raise RuntimeError(
+                f"CloudWatch count query failed: "
+                f"{count_log_response['status']}"
+            )
+
         time.sleep(1)
-    
+
     error_count = 0
 
     if count_log_lines:
@@ -73,6 +93,7 @@ def get_log_context(request_id, error_type):
         "log_lines_with_same_request_id": log_lines,
         "error_count_of_same_error_type": error_count
     }
+
 
 def retrieve_runbooks(error_message):
     retrieval_response = bedrock_agent.retrieve(
@@ -89,6 +110,7 @@ def retrieve_runbooks(error_message):
 
     return retrieval_response["retrievalResults"]
 
+
 def ask_model(error_type, error_message, log_context, runbooks, error_count):
     model_response = bedrock.converse(
         modelId=MODEL_ID,
@@ -98,7 +120,8 @@ def ask_model(error_type, error_message, log_context, runbooks, error_count):
                 "content": [
                     {
                         "text": f"""
-Analyse the identified error using ONLY the supplied log context and the three retrieved runbook results.
+Analyse the identified error using ONLY the supplied log context
+and the three retrieved runbook results.
 
 Error type: {error_type}
 Error message: {error_message}
@@ -109,18 +132,23 @@ Log context:
 Runbook results:
 {json.dumps(runbooks)}
 
-Return the results using exactly the following JSON structure.
-For severity, category and confidence, select exactly one value from the options provided.
-For runbook, return the file path of the single most relevant runbook used in the analysis, or null if none is relevant.
+Return ONLY a valid JSON object using exactly this structure.
+
+For severity, choose P1, P2 or P3.
+For category, choose database, config, dependency,
+infrastructure or unknown.
+For runbook, return the file path of the single most relevant
+runbook used, or null if none is relevant.
+For confidence, choose high, medium or low.
 For occurrences_last_10_min, use the supplied error_count exactly.
 
 {{
-    "severity": "P1 | P2 | P3",
-    "category": "database | config | dependency | infrastructure | unknown",
-    "root_cause": "one or two sentences",
+    "severity": "P1",
+    "category": "database",
+    "root_cause": "One or two sentences explaining the likely cause.",
     "suggested_fix": ["step 1", "step 2"],
-    "runbook": "matching runbook file path or null",
-    "confidence": "high | medium | low",
+    "runbook": null,
+    "confidence": "medium",
     "occurrences_last_10_min": {error_count}
 }}
 """
@@ -130,27 +158,79 @@ For occurrences_last_10_min, use the supplied error_count exactly.
         ]
     )
 
-    triage_json = json.loads(
-        model_response["output"]["message"]["content"][0]["text"]
-    )
+    # Inspect the Bedrock response.
+    content_blocks = model_response["output"]["message"]["content"]
+
+    print("Bedrock stop reason:", model_response.get("stopReason"))
+    print("Bedrock content blocks:", json.dumps(content_blocks))
+
+    # Extract text from the response.
+    text_blocks = [
+        block["text"]
+        for block in content_blocks
+        if "text" in block
+    ]
+
+    if not text_blocks or not text_blocks[0].strip():
+        raise ValueError("Claude returned an empty text response")
+
+    response_text = text_blocks[0].strip()
+
+    # Remove Markdown code fences if Claude includes them.
+    if response_text.startswith("```"):
+        response_text = response_text.replace("```json", "", 1)
+        response_text = response_text.replace("```", "").strip()
+
+    # Convert Claude's response into a Python dictionary.
+    try:
+        triage_json = json.loads(response_text)
+
+    except json.JSONDecodeError:
+        print("Invalid Claude JSON response:", repr(response_text))
+        raise
+
+    # Check that the expected fields exist.
+    required_fields = [
+        "severity",
+        "category",
+        "root_cause",
+        "suggested_fix",
+        "runbook",
+        "confidence",
+        "occurrences_last_10_min"
+    ]
+
+    missing_fields = [
+        field for field in required_fields
+        if field not in triage_json
+    ]
+
+    if missing_fields:
+        raise ValueError(
+            f"Claude response is missing fields: {missing_fields}"
+        )
 
     return triage_json
 
 
 def publish_triage_json(triage_json, error_type):
     message_subject = (
-        f"[{triage_json['severity']}] StrataCase {error_type} - AI triage"
+        f"[{triage_json['severity']}] StrataCase "
+        f"{error_type} - AI triage"
     )
 
-    sns.publish(
+    response = sns.publish(
         TopicArn=TOPIC_ARN,
         Subject=message_subject,
-        Message=json.dumps(triage_json)
+        Message=json.dumps(triage_json, indent=2)
     )
+
+    print("SNS notification published:", response["MessageId"])
 
 
 def log_triage_json(triage_json):
-    print(json.dumps(triage_json))
+    print("Final triage result:")
+    print(json.dumps(triage_json, indent=2))
 
 
 def handler(event, context):
@@ -163,7 +243,11 @@ def handler(event, context):
         error_type = log_data["error_type"]
         error_message = log_data["message"]
 
+        print("Processing error:", error_type)
+        print("Request ID:", request_id)
+
         log_context = get_log_context(request_id, error_type)
+
         error_count = log_context["error_count_of_same_error_type"]
 
         runbooks = retrieve_runbooks(error_message)

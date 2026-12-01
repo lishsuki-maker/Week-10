@@ -696,6 +696,15 @@ resource "aws_iam_role_policy" "lambda_permissions" {
         Effect   = "Allow"
         Action   = ["sns:Publish"]
         Resource = aws_sns_topic.triage.arn
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "aws-marketplace:ViewSubscriptions",
+          "aws-marketplace:Subscribe",
+          "aws-marketplace:Unsubscribe"
+        ]
+        Resource = "*"
       }
     ]
   })
@@ -710,6 +719,8 @@ resource "aws_lambda_function" "triage" {
 
   filename         = "../lambda/triage.zip"
   source_code_hash = filebase64sha256("../lambda/triage.zip")
+
+  timeout = 60 
 
   environment {
     variables = {

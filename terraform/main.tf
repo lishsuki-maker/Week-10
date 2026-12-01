@@ -100,6 +100,18 @@ resource "aws_lb_target_group" "stratacase" {
   protocol    = "HTTP"
   target_type = "ip"
   vpc_id      = module.vpc.vpc_id
+
+  health_check {
+    enabled             = true
+    path                = "/health"
+    port                = "traffic-port"
+    protocol            = "HTTP"
+    matcher             = "200"
+    interval            = 30
+    timeout             = 5
+    healthy_threshold   = 2
+    unhealthy_threshold = 2
+  }
 }
 
 resource "aws_lb_listener" "stratacase" {
@@ -139,6 +151,7 @@ resource "aws_iam_role_policy_attachment" "ecs_execution" {
 resource "aws_ecr_repository" "stratacase" {
   name                 = "stratacase"
   image_tag_mutability = "IMMUTABLE"
+  force_delete         = true
 }
 
 resource "aws_ecs_cluster" "stratacase" {
@@ -220,7 +233,7 @@ resource "aws_ecs_service" "stratacase" {
 }
 
 data "aws_iam_openid_connect_provider" "github" {
-  url            = "https://token.actions.githubusercontent.com"
+  url = "https://token.actions.githubusercontent.com"
 }
 
 resource "aws_iam_role" "github_actions" {
@@ -239,13 +252,12 @@ resource "aws_iam_role" "github_actions" {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         }
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:lishsuki-maker@260904600/Week-10@1475113730:ref:refs/heads/main" 
+          "token.actions.githubusercontent.com:sub" = "repo:lishsuki-maker@260904600/Week-10@1475113730:ref:refs/heads/main"
         }
       }
     }]
   })
 }
-
 
 resource "aws_iam_role_policy" "github_actions" {
   name = "edrina-stratacase-github-actions-policy"
@@ -492,7 +504,8 @@ resource "aws_iam_role_policy" "github_actions" {
 }
 
 resource "aws_s3_bucket" "runbooks" {
-  bucket = "edrina-stratacase-runbooks"
+  bucket        = "edrina-stratacase-runbooks"
+  force_destroy = true
 }
 
 resource "aws_s3vectors_vector_bucket" "runbooks" {
@@ -690,21 +703,12 @@ resource "aws_iam_role_policy" "lambda_permissions" {
       {
         Effect   = "Allow"
         Action   = ["bedrock:InvokeModel"]
-        Resource = "*"
+        Resource = "arn:aws:bedrock:ap-southeast-2:650694420923:inference-profile/au.anthropic.claude-haiku-4-5-20251001-v1:0"
       },
       {
         Effect   = "Allow"
         Action   = ["sns:Publish"]
         Resource = aws_sns_topic.triage.arn
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "aws-marketplace:ViewSubscriptions",
-          "aws-marketplace:Subscribe",
-          "aws-marketplace:Unsubscribe"
-        ]
-        Resource = "*"
       }
     ]
   })
@@ -720,7 +724,7 @@ resource "aws_lambda_function" "triage" {
   filename         = "../lambda/triage.zip"
   source_code_hash = filebase64sha256("../lambda/triage.zip")
 
-  timeout = 60 
+  timeout                        = 60
 
   environment {
     variables = {

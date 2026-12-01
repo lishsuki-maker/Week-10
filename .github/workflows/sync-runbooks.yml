@@ -32,6 +32,11 @@ jobs:
           KB_ID=$(aws bedrock-agent list-knowledge-bases \
             --query "knowledgeBaseSummaries[?name=='edrina-stratacase-knowledge-base'].knowledgeBaseId | [0]" \
             --output text)
+          if [ -z "$KB_ID" ] || [ "$KB_ID" = "None" ]; then
+           echo "Knowledge Base ID not found"
+           exit 1
+          fi
+          
           echo "KB_ID=$KB_ID" >> "$GITHUB_ENV"
 
       - name: Get Data Source ID

@@ -1,0 +1,2202 @@
+edrina@EdrinaLAPTOP:~/Week-10$ cd terraform
+edrina@EdrinaLAPTOP:~/Week-10/terraform$ terraform destroy
+var.image_tag
+  Enter a value: f37c2b527cffa8b889e739311c7a908d4849d12e
+
+data.aws_caller_identity.current: Reading...
+aws_ecr_repository.stratacase: Refreshing state... [id=stratacase]
+aws_iam_role.ecs_execution: Refreshing state... [id=edrina-stratacase-ecs-execution-role]
+aws_iam_role.bedrock_kb: Refreshing state... [id=edrina-stratacase-bedrock-kb-role]
+aws_cloudwatch_log_group.stratacase: Refreshing state... [id=/ecs/stratacase]
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-0e14241d58ebfbb28]
+aws_iam_role.lambda_execution: Refreshing state... [id=edrina-stratacase-lambda-execution-role]
+aws_ecs_cluster.stratacase: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:650694420923:cluster/edrina-stratacase-ecs-cluster]
+aws_sns_topic.triage: Refreshing state... [id=arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage]
+aws_s3_bucket.runbooks: Refreshing state... [id=edrina-stratacase-runbooks]
+data.aws_caller_identity.current: Read complete after 0s [id=650694420923]
+aws_s3vectors_vector_bucket.runbooks: Refreshing state...
+data.aws_iam_openid_connect_provider.github: Reading...
+aws_sns_topic_subscription.triage: Refreshing state... [id=arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage:0c4bbbdf-83e9-4b92-9871-df5bb37a2526]
+aws_s3vectors_index.runbooks: Refreshing state...
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0b72a35a656bb4744]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-086695df437270b22]
+aws_security_group.alb: Refreshing state... [id=sg-00dbef831e4c6b2bb]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-0b1cc13de9de97b8a]
+aws_lb_target_group.stratacase: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:targetgroup/edrina-stratacase-alb-tg/769f7b4399b72bf6]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-08077c8f3ba4150fb]
+module.vpc.aws_route_table.private[0]: Refreshing state... [id=rtb-0dad078228f62c54c]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-0a939ea0ea5ac850c]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0b81ecda18f31fdbf]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-05803b2bbcc749c99]
+module.vpc.aws_subnet.private[0]: Refreshing state... [id=subnet-01f39914a1d99fbda]
+module.vpc.aws_subnet.private[1]: Refreshing state... [id=subnet-05156b0e23ea109f4]
+aws_security_group.ecs: Refreshing state... [id=sg-0f3cb5ab6d28ee69a]
+module.vpc.aws_eip.nat[0]: Refreshing state... [id=eipalloc-0a58fd4c331a81737]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-0a939ea0ea5ac850c1080289494]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-08a2068bb09e8e342]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-04d7fa4433a76f6ad]
+aws_lb.stratacase: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:loadbalancer/app/edrina-stratacase-lb/771c29bebf529017]
+module.vpc.aws_route_table_association.private[1]: Refreshing state... [id=rtbassoc-090fb0eacb356ccd7]
+module.vpc.aws_route_table_association.private[0]: Refreshing state... [id=rtbassoc-0ff7669a4653856de]
+module.vpc.aws_nat_gateway.this[0]: Refreshing state... [id=nat-01b234a8757c32ce4]
+aws_lb_listener.stratacase: Refreshing state... [id=arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:listener/app/edrina-stratacase-lb/771c29bebf529017/580b2df69caab1ea]
+module.vpc.aws_route.private_nat_gateway[0]: Refreshing state... [id=r-rtb-0dad078228f62c54c1080289494]
+data.aws_iam_openid_connect_provider.github: Read complete after 0s [id=arn:aws:iam::650694420923:oidc-provider/token.actions.githubusercontent.com]
+aws_iam_role.github_actions: Refreshing state... [id=edrina-stratacase-github-actions-role]
+aws_iam_role_policy_attachment.ecs_execution: Refreshing state... [id=edrina-stratacase-ecs-execution-role/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+aws_ecs_task_definition.stratacase: Refreshing state... [id=edrina-stratacase]
+aws_iam_role_policy_attachment.lambda_execution: Refreshing state... [id=edrina-stratacase-lambda-execution-role/arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole]
+aws_iam_role_policy.bedrock_kb: Refreshing state... [id=edrina-stratacase-bedrock-kb-role:edrina-stratacase-bedrock-kb-policy]
+aws_ecs_service.stratacase: Refreshing state... [id=arn:aws:ecs:ap-southeast-2:650694420923:service/edrina-stratacase-ecs-cluster/edrina-stratacase-ecs-service]
+aws_bedrockagent_knowledge_base.runbooks: Refreshing state... [id=TOC1RBHEWP]
+aws_iam_role_policy.lambda_permissions: Refreshing state... [id=edrina-stratacase-lambda-execution-role:edrina-stratacase-lambda-permissions]
+aws_bedrockagent_data_source.runbooks: Refreshing state... [id=K0U4OGFSCR,TOC1RBHEWP]
+aws_iam_role_policy.github_actions: Refreshing state... [id=edrina-stratacase-github-actions-role:edrina-stratacase-github-actions-policy]
+aws_lambda_function.triage: Refreshing state... [id=stratacase-triage]
+aws_lambda_permission.cloudwatch_logs: Refreshing state... [id=AllowInvokeFromCloudWatchLogs]
+aws_cloudwatch_log_subscription_filter.stratacase: Refreshing state... [id=cwlsf-1323542671]
+
+Terraform used the selected providers to generate the following execution plan. Resource actions are indicated with the
+following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_bedrockagent_data_source.runbooks will be destroyed
+  - resource "aws_bedrockagent_data_source" "runbooks" {
+      - data_deletion_policy = "DELETE" -> null
+      - data_source_id       = "K0U4OGFSCR" -> null
+      - id                   = "K0U4OGFSCR,TOC1RBHEWP" -> null
+      - knowledge_base_id    = "TOC1RBHEWP" -> null
+      - name                 = "edrina-stratacase-data-source" -> null
+      - region               = "ap-southeast-2" -> null
+
+      - data_source_configuration {
+          - type = "S3" -> null
+
+          - s3_configuration {
+              - bucket_arn = "arn:aws:s3:::edrina-stratacase-runbooks" -> null
+            }
+        }
+    }
+
+  # aws_bedrockagent_knowledge_base.runbooks will be destroyed
+  - resource "aws_bedrockagent_knowledge_base" "runbooks" {
+      - arn        = "arn:aws:bedrock:ap-southeast-2:650694420923:knowledge-base/TOC1RBHEWP" -> null
+      - created_at = "2026-11-28T05:28:45Z" -> null
+      - id         = "TOC1RBHEWP" -> null
+      - name       = "edrina-stratacase-knowledge-base" -> null
+      - region     = "ap-southeast-2" -> null
+      - role_arn   = "arn:aws:iam::650694420923:role/edrina-stratacase-bedrock-kb-role" -> null
+      - tags_all   = {} -> null
+      - updated_at = "2026-11-28T05:28:45Z" -> null
+
+      - knowledge_base_configuration {
+          - type = "VECTOR" -> null
+
+          - vector_knowledge_base_configuration {
+              - embedding_model_arn = "arn:aws:bedrock:ap-southeast-2::foundation-model/amazon.titan-embed-text-v2:0" -> null
+
+              - embedding_model_configuration {
+                  - bedrock_embedding_model_configuration {
+                      - dimensions          = 1024 -> null
+                      - embedding_data_type = "FLOAT32" -> null
+                    }
+                }
+            }
+        }
+
+      - storage_configuration {
+          - type = "S3_VECTORS" -> null
+
+          - s3_vectors_configuration {
+              - index_arn = "arn:aws:s3vectors:ap-southeast-2:650694420923:bucket/edrina-stratacase-s3-vector/index/edrina-stratacase-runbooks-index" -> null
+            }
+        }
+    }
+
+  # aws_cloudwatch_log_group.stratacase will be destroyed
+  - resource "aws_cloudwatch_log_group" "stratacase" {
+      - arn                         = "arn:aws:logs:ap-southeast-2:650694420923:log-group:/ecs/stratacase" -> null
+      - deletion_protection_enabled = false -> null
+      - id                          = "/ecs/stratacase" -> null
+      - log_group_class             = "STANDARD" -> null
+      - name                        = "/ecs/stratacase" -> null
+      - region                      = "ap-southeast-2" -> null
+      - retention_in_days           = 7 -> null
+      - skip_destroy                = false -> null
+      - tags                        = {} -> null
+      - tags_all                    = {} -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_cloudwatch_log_subscription_filter.stratacase will be destroyed
+  - resource "aws_cloudwatch_log_subscription_filter" "stratacase" {
+      - apply_on_transformed_logs = false -> null
+      - destination_arn           = "arn:aws:lambda:ap-southeast-2:650694420923:function:stratacase-triage" -> null
+      - distribution              = "ByLogStream" -> null
+      - emit_system_fields        = [] -> null
+      - filter_pattern            = "{ $.level = \"ERROR\" }" -> null
+      - id                        = "cwlsf-1323542671" -> null
+      - log_group_name            = "/ecs/stratacase" -> null
+      - name                      = "edrina-stratacase-subscription-filter" -> null
+      - region                    = "ap-southeast-2" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_ecr_repository.stratacase will be destroyed
+  - resource "aws_ecr_repository" "stratacase" {
+      - arn                  = "arn:aws:ecr:ap-southeast-2:650694420923:repository/stratacase" -> null
+      - force_delete         = true -> null
+      - id                   = "stratacase" -> null
+      - image_tag_mutability = "IMMUTABLE" -> null
+      - name                 = "stratacase" -> null
+      - region               = "ap-southeast-2" -> null
+      - registry_id          = "650694420923" -> null
+      - repository_url       = "650694420923.dkr.ecr.ap-southeast-2.amazonaws.com/stratacase" -> null
+      - tags                 = {} -> null
+      - tags_all             = {} -> null
+
+      - encryption_configuration {
+          - encryption_type = "AES256" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - image_scanning_configuration {
+          - scan_on_push = false -> null
+        }
+    }
+
+  # aws_ecs_cluster.stratacase will be destroyed
+  - resource "aws_ecs_cluster" "stratacase" {
+      - arn      = "arn:aws:ecs:ap-southeast-2:650694420923:cluster/edrina-stratacase-ecs-cluster" -> null
+      - id       = "arn:aws:ecs:ap-southeast-2:650694420923:cluster/edrina-stratacase-ecs-cluster" -> null
+      - name     = "edrina-stratacase-ecs-cluster" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {} -> null
+      - tags_all = {} -> null
+
+      - setting {
+          - name  = "containerInsights" -> null
+          - value = "disabled" -> null
+        }
+    }
+
+  # aws_ecs_service.stratacase will be destroyed
+  - resource "aws_ecs_service" "stratacase" {
+      - arn                                = "arn:aws:ecs:ap-southeast-2:650694420923:service/edrina-stratacase-ecs-cluster/edrina-stratacase-ecs-service" -> null
+      - availability_zone_rebalancing      = "ENABLED" -> null
+      - cluster                            = "arn:aws:ecs:ap-southeast-2:650694420923:cluster/edrina-stratacase-ecs-cluster" -> null
+      - deployment_maximum_percent         = 200 -> null
+      - deployment_minimum_healthy_percent = 100 -> null
+      - desired_count                      = 1 -> null
+      - enable_ecs_managed_tags            = false -> null
+      - enable_execute_command             = false -> null
+      - health_check_grace_period_seconds  = 0 -> null
+      - iam_role                           = "/aws-service-role/ecs.amazonaws.com/AWSServiceRoleForECS" -> null
+      - id                                 = "arn:aws:ecs:ap-southeast-2:650694420923:service/edrina-stratacase-ecs-cluster/edrina-stratacase-ecs-service" -> null
+      - launch_type                        = "FARGATE" -> null
+      - name                               = "edrina-stratacase-ecs-service" -> null
+      - platform_version                   = "LATEST" -> null
+      - propagate_tags                     = "NONE" -> null
+      - region                             = "ap-southeast-2" -> null
+      - scheduling_strategy                = "REPLICA" -> null
+      - tags                               = {} -> null
+      - tags_all                           = {} -> null
+      - task_definition                    = "arn:aws:ecs:ap-southeast-2:650694420923:task-definition/edrina-stratacase:13" -> null
+      - triggers                           = {} -> null
+      - wait_for_steady_state              = false -> null
+
+      - deployment_circuit_breaker {
+          - enable   = false -> null
+          - rollback = false -> null
+        }
+
+      - deployment_configuration {
+          - bake_time_in_minutes = "0" -> null
+          - strategy             = "ROLLING" -> null
+        }
+
+      - deployment_controller {
+          - type = "ECS" -> null
+        }
+
+      - load_balancer {
+          - container_name   = "stratacase-container" -> null
+          - container_port   = 8080 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:targetgroup/edrina-stratacase-alb-tg/769f7b4399b72bf6" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - network_configuration {
+          - assign_public_ip = false -> null
+          - security_groups  = [
+              - "sg-0f3cb5ab6d28ee69a",
+            ] -> null
+          - subnets          = [
+              - "subnet-01f39914a1d99fbda",
+              - "subnet-05156b0e23ea109f4",
+            ] -> null
+        }
+    }
+
+  # aws_ecs_task_definition.stratacase will be destroyed
+  - resource "aws_ecs_task_definition" "stratacase" {
+      - arn                      = "arn:aws:ecs:ap-southeast-2:650694420923:task-definition/edrina-stratacase:13" -> null
+      - arn_without_revision     = "arn:aws:ecs:ap-southeast-2:650694420923:task-definition/edrina-stratacase" -> null
+      - container_definitions    = jsonencode(
+            [
+              - {
+                  - environment      = [
+                      - {
+                          - name  = "APP_VERSION"
+                          - value = "f37c2b527cffa8b889e739311c7a908d4849d12e"
+                        },
+                    ]
+                  - essential        = true
+                  - image            = "650694420923.dkr.ecr.ap-southeast-2.amazonaws.com/stratacase:f37c2b527cffa8b889e739311c7a908d4849d12e"
+                  - logConfiguration = {
+                      - logDriver = "awslogs"
+                      - options   = {
+                          - awslogs-group         = "/ecs/stratacase"
+                          - awslogs-region        = "ap-southeast-2"
+                          - awslogs-stream-prefix = "ecs"
+                        }
+                    }
+                  - mountPoints      = []
+                  - name             = "stratacase-container"
+                  - portMappings     = [
+                      - {
+                          - containerPort = 8080
+                          - hostPort      = 8080
+                          - protocol      = "tcp"
+                        },
+                    ]
+                  - systemControls   = []
+                  - volumesFrom      = []
+                },
+            ]
+        ) -> null
+      - cpu                      = "256" -> null
+      - enable_fault_injection   = false -> null
+      - execution_role_arn       = "arn:aws:iam::650694420923:role/edrina-stratacase-ecs-execution-role" -> null
+      - family                   = "edrina-stratacase" -> null
+      - id                       = "edrina-stratacase" -> null
+      - memory                   = "512" -> null
+      - network_mode             = "awsvpc" -> null
+      - region                   = "ap-southeast-2" -> null
+      - requires_compatibilities = [
+          - "FARGATE",
+        ] -> null
+      - revision                 = 13 -> null
+      - skip_destroy             = false -> null
+      - tags                     = {} -> null
+      - tags_all                 = {} -> null
+      - track_latest             = false -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.bedrock_kb will be destroyed
+  - resource "aws_iam_role" "bedrock_kb" {
+      - arn                   = "arn:aws:iam::650694420923:role/edrina-stratacase-bedrock-kb-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "bedrock.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-28T05:28:28Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "edrina-stratacase-bedrock-kb-role" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "edrina-stratacase-bedrock-kb-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROAZPADI5G5X3ND6Y2LN" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "edrina-stratacase-bedrock-kb-policy" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "bedrock:InvokeModel",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:bedrock:ap-southeast-2::foundation-model/amazon.titan-embed-text-v2:0"
+                        },
+                      - {
+                          - Action   = [
+                              - "bedrock:ListFoundationModels",
+                              - "bedrock:ListCustomModels",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:ListBucket",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::edrina-stratacase-runbooks"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::edrina-stratacase-runbooks/*"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3vectors:PutVectors",
+                              - "s3vectors:GetVectors",
+                              - "s3vectors:DeleteVectors",
+                              - "s3vectors:QueryVectors",
+                              - "s3vectors:GetIndex",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3vectors:ap-southeast-2:650694420923:bucket/edrina-stratacase-s3-vector/index/edrina-stratacase-runbooks-index"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.ecs_execution will be destroyed
+  - resource "aws_iam_role" "ecs_execution" {
+      - arn                   = "arn:aws:iam::650694420923:role/edrina-stratacase-ecs-execution-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ecs-tasks.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-28T05:28:28Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "edrina-stratacase-ecs-execution-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "edrina-stratacase-ecs-execution-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROAZPADI5G5U4OAUBXAC" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.github_actions will be destroyed
+  - resource "aws_iam_role" "github_actions" {
+      - arn                   = "arn:aws:iam::650694420923:role/edrina-stratacase-github-actions-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRoleWithWebIdentity"
+                      - Condition = {
+                          - StringEquals = {
+                              - "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+                            }
+                          - StringLike   = {
+                              - "token.actions.githubusercontent.com:sub" = "repo:lishsuki-maker@260904600/Week-10@1475113730:ref:refs/heads/main"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Federated = "arn:aws:iam::650694420923:oidc-provider/token.actions.githubusercontent.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-28T05:42:57Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "edrina-stratacase-github-actions-role" -> null
+      - managed_policy_arns   = [] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "edrina-stratacase-github-actions-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROAZPADI5G572NYP2SOQ" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "edrina-stratacase-github-actions-policy" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "s3:ListBucket",
+                              - "s3:GetBucketLocation",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::edrina-stratacase-tfstatefilebucket"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:PutObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::edrina-stratacase-tfstatefilebucket/stratacase/terraform.tfstate"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:PutObject",
+                              - "s3:DeleteObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::edrina-stratacase-tfstatefilebucket/stratacase/terraform.tfstate.tflock"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:CreateBucket",
+                              - "s3:DeleteBucket",
+                              - "s3:ListBucket",
+                              - "s3:Get*",
+                              - "s3:PutBucketVersioning",
+                              - "s3:GetEncryptionConfiguration",
+                              - "s3:PutEncryptionConfiguration",
+                              - "s3:PutBucketPublicAccessBlock",
+                              - "s3:PutBucketPolicy",
+                              - "s3:DeleteBucketPolicy",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::edrina-stratacase-runbooks"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3:GetObject",
+                              - "s3:PutObject",
+                              - "s3:DeleteObject",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:s3:::edrina-stratacase-runbooks/*"
+                        },
+                      - {
+                          - Action   = [
+                              - "ecr:GetAuthorizationToken",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "ecr:CreateRepository",
+                              - "ecr:DeleteRepository",
+                              - "ecr:DescribeRepositories",
+                              - "ecr:ListTagsForResource",
+                              - "ecr:GetRepositoryPolicy",
+                              - "ecr:SetRepositoryPolicy",
+                              - "ecr:PutImage",
+                              - "ecr:BatchCheckLayerAvailability",
+                              - "ecr:CompleteLayerUpload",
+                              - "ecr:InitiateLayerUpload",
+                              - "ecr:UploadLayerPart",
+                              - "ecr:BatchGetImage",
+                              - "ecr:GetDownloadUrlForLayer",
+                              - "ecr:ListImages",
+                              - "ecr:DescribeImages",
+                              - "ecr:TagResource",
+                              - "ecr:UntagResource",
+                              - "ecr:PutImageTagMutability",
+                              - "ecr:PutImageScanningConfiguration",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:ecr:ap-southeast-2:650694420923:repository/stratacase"
+                        },
+                      - {
+                          - Action   = [
+                              - "ec2:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "elasticloadbalancing:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "ecs:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "logs:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "cloudwatch:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "s3vectors:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "bedrock:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "lambda:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "sns:*",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "iam:CreateRole",
+                              - "iam:DeleteRole",
+                              - "iam:GetRole",
+                              - "iam:UpdateRole",
+                              - "iam:UpdateAssumeRolePolicy",
+                              - "iam:PassRole",
+                              - "iam:TagRole",
+                              - "iam:UntagRole",
+                              - "iam:ListRoleTags",
+                              - "iam:ListRolePolicies",
+                              - "iam:GetRolePolicy",
+                              - "iam:PutRolePolicy",
+                              - "iam:DeleteRolePolicy",
+                              - "iam:AttachRolePolicy",
+                              - "iam:DetachRolePolicy",
+                              - "iam:ListAttachedRolePolicies",
+                              - "iam:CreatePolicy",
+                              - "iam:DeletePolicy",
+                              - "iam:GetPolicy",
+                              - "iam:GetPolicyVersion",
+                              - "iam:ListPolicyVersions",
+                              - "iam:CreatePolicyVersion",
+                              - "iam:DeletePolicyVersion",
+                              - "iam:SetDefaultPolicyVersion",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:iam::650694420923:role/edrina-stratacase-*"
+                        },
+                      - {
+                          - Action   = [
+                              - "iam:ListOpenIDConnectProviders",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "iam:GetOpenIDConnectProvider",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:iam::650694420923:oidc-provider/token.actions.githubusercontent.com"
+                        },
+                      - {
+                          - Action   = [
+                              - "iam:ListPolicies",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "iam:GetPolicy",
+                              - "iam:GetPolicyVersion",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:iam::aws:policy/*"
+                        },
+                      - {
+                          - Action    = [
+                              - "iam:CreateServiceLinkedRole",
+                            ]
+                          - Condition = {
+                              - StringEquals = {
+                                  - "iam:AWSServiceName" = "elasticloadbalancing.amazonaws.com"
+                                }
+                            }
+                          - Effect    = "Allow"
+                          - Resource  = "*"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role.lambda_execution will be destroyed
+  - resource "aws_iam_role" "lambda_execution" {
+      - arn                   = "arn:aws:iam::650694420923:role/edrina-stratacase-lambda-execution-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-11-28T05:28:28Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "edrina-stratacase-lambda-execution-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "edrina-stratacase-lambda-execution-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROAZPADI5G5RRSGC6DCQ" -> null
+        # (3 unchanged attributes hidden)
+
+      - inline_policy {
+          - name   = "edrina-stratacase-lambda-permissions" -> null
+          - policy = jsonencode(
+                {
+                  - Statement = [
+                      - {
+                          - Action   = [
+                              - "logs:StartQuery",
+                              - "logs:GetQueryResults",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "*"
+                        },
+                      - {
+                          - Action   = [
+                              - "bedrock:Retrieve",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:bedrock:ap-southeast-2:650694420923:knowledge-base/TOC1RBHEWP"
+                        },
+                      - {
+                          - Action   = [
+                              - "bedrock:InvokeModel",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = [
+                              - "arn:aws:bedrock:ap-southeast-2:650694420923:inference-profile/au.anthropic.claude-haiku-4-5-20251001-v1:0",
+                              - "arn:aws:bedrock:ap-southeast-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+                              - "arn:aws:bedrock:ap-southeast-4::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+                            ]
+                        },
+                      - {
+                          - Action   = [
+                              - "sns:Publish",
+                            ]
+                          - Effect   = "Allow"
+                          - Resource = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage"
+                        },
+                    ]
+                  - Version   = "2012-10-17"
+                }
+            ) -> null
+        }
+    }
+
+  # aws_iam_role_policy.bedrock_kb will be destroyed
+  - resource "aws_iam_role_policy" "bedrock_kb" {
+      - id          = "edrina-stratacase-bedrock-kb-role:edrina-stratacase-bedrock-kb-policy" -> null
+      - name        = "edrina-stratacase-bedrock-kb-policy" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "bedrock:InvokeModel",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:bedrock:ap-southeast-2::foundation-model/amazon.titan-embed-text-v2:0"
+                    },
+                  - {
+                      - Action   = [
+                          - "bedrock:ListFoundationModels",
+                          - "bedrock:ListCustomModels",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:ListBucket",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::edrina-stratacase-runbooks"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::edrina-stratacase-runbooks/*"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3vectors:PutVectors",
+                          - "s3vectors:GetVectors",
+                          - "s3vectors:DeleteVectors",
+                          - "s3vectors:QueryVectors",
+                          - "s3vectors:GetIndex",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3vectors:ap-southeast-2:650694420923:bucket/edrina-stratacase-s3-vector/index/edrina-stratacase-runbooks-index"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "edrina-stratacase-bedrock-kb-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.github_actions will be destroyed
+  - resource "aws_iam_role_policy" "github_actions" {
+      - id          = "edrina-stratacase-github-actions-role:edrina-stratacase-github-actions-policy" -> null
+      - name        = "edrina-stratacase-github-actions-policy" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "s3:ListBucket",
+                          - "s3:GetBucketLocation",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::edrina-stratacase-tfstatefilebucket"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::edrina-stratacase-tfstatefilebucket/stratacase/terraform.tfstate"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                          - "s3:DeleteObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::edrina-stratacase-tfstatefilebucket/stratacase/terraform.tfstate.tflock"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:CreateBucket",
+                          - "s3:DeleteBucket",
+                          - "s3:ListBucket",
+                          - "s3:Get*",
+                          - "s3:PutBucketVersioning",
+                          - "s3:GetEncryptionConfiguration",
+                          - "s3:PutEncryptionConfiguration",
+                          - "s3:PutBucketPublicAccessBlock",
+                          - "s3:PutBucketPolicy",
+                          - "s3:DeleteBucketPolicy",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::edrina-stratacase-runbooks"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3:GetObject",
+                          - "s3:PutObject",
+                          - "s3:DeleteObject",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:s3:::edrina-stratacase-runbooks/*"
+                    },
+                  - {
+                      - Action   = [
+                          - "ecr:GetAuthorizationToken",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "ecr:CreateRepository",
+                          - "ecr:DeleteRepository",
+                          - "ecr:DescribeRepositories",
+                          - "ecr:ListTagsForResource",
+                          - "ecr:GetRepositoryPolicy",
+                          - "ecr:SetRepositoryPolicy",
+                          - "ecr:PutImage",
+                          - "ecr:BatchCheckLayerAvailability",
+                          - "ecr:CompleteLayerUpload",
+                          - "ecr:InitiateLayerUpload",
+                          - "ecr:UploadLayerPart",
+                          - "ecr:BatchGetImage",
+                          - "ecr:GetDownloadUrlForLayer",
+                          - "ecr:ListImages",
+                          - "ecr:DescribeImages",
+                          - "ecr:TagResource",
+                          - "ecr:UntagResource",
+                          - "ecr:PutImageTagMutability",
+                          - "ecr:PutImageScanningConfiguration",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:ecr:ap-southeast-2:650694420923:repository/stratacase"
+                    },
+                  - {
+                      - Action   = [
+                          - "ec2:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "elasticloadbalancing:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "ecs:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "logs:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "cloudwatch:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "s3vectors:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "bedrock:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "lambda:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "sns:*",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "iam:CreateRole",
+                          - "iam:DeleteRole",
+                          - "iam:GetRole",
+                          - "iam:UpdateRole",
+                          - "iam:UpdateAssumeRolePolicy",
+                          - "iam:PassRole",
+                          - "iam:TagRole",
+                          - "iam:UntagRole",
+                          - "iam:ListRoleTags",
+                          - "iam:ListRolePolicies",
+                          - "iam:GetRolePolicy",
+                          - "iam:PutRolePolicy",
+                          - "iam:DeleteRolePolicy",
+                          - "iam:AttachRolePolicy",
+                          - "iam:DetachRolePolicy",
+                          - "iam:ListAttachedRolePolicies",
+                          - "iam:CreatePolicy",
+                          - "iam:DeletePolicy",
+                          - "iam:GetPolicy",
+                          - "iam:GetPolicyVersion",
+                          - "iam:ListPolicyVersions",
+                          - "iam:CreatePolicyVersion",
+                          - "iam:DeletePolicyVersion",
+                          - "iam:SetDefaultPolicyVersion",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:iam::650694420923:role/edrina-stratacase-*"
+                    },
+                  - {
+                      - Action   = [
+                          - "iam:ListOpenIDConnectProviders",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "iam:GetOpenIDConnectProvider",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:iam::650694420923:oidc-provider/token.actions.githubusercontent.com"
+                    },
+                  - {
+                      - Action   = [
+                          - "iam:ListPolicies",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "iam:GetPolicy",
+                          - "iam:GetPolicyVersion",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:iam::aws:policy/*"
+                    },
+                  - {
+                      - Action    = [
+                          - "iam:CreateServiceLinkedRole",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "iam:AWSServiceName" = "elasticloadbalancing.amazonaws.com"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Resource  = "*"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "edrina-stratacase-github-actions-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy.lambda_permissions will be destroyed
+  - resource "aws_iam_role_policy" "lambda_permissions" {
+      - id          = "edrina-stratacase-lambda-execution-role:edrina-stratacase-lambda-permissions" -> null
+      - name        = "edrina-stratacase-lambda-permissions" -> null
+      - policy      = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action   = [
+                          - "logs:StartQuery",
+                          - "logs:GetQueryResults",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "*"
+                    },
+                  - {
+                      - Action   = [
+                          - "bedrock:Retrieve",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:bedrock:ap-southeast-2:650694420923:knowledge-base/TOC1RBHEWP"
+                    },
+                  - {
+                      - Action   = [
+                          - "bedrock:InvokeModel",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = [
+                          - "arn:aws:bedrock:ap-southeast-2:650694420923:inference-profile/au.anthropic.claude-haiku-4-5-20251001-v1:0",
+                          - "arn:aws:bedrock:ap-southeast-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+                          - "arn:aws:bedrock:ap-southeast-4::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+                        ]
+                    },
+                  - {
+                      - Action   = [
+                          - "sns:Publish",
+                        ]
+                      - Effect   = "Allow"
+                      - Resource = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage"
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - role        = "edrina-stratacase-lambda-execution-role" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role_policy_attachment.ecs_execution will be destroyed
+  - resource "aws_iam_role_policy_attachment" "ecs_execution" {
+      - id         = "edrina-stratacase-ecs-execution-role/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy" -> null
+      - role       = "edrina-stratacase-ecs-execution-role" -> null
+    }
+
+  # aws_iam_role_policy_attachment.lambda_execution will be destroyed
+  - resource "aws_iam_role_policy_attachment" "lambda_execution" {
+      - id         = "edrina-stratacase-lambda-execution-role/arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole" -> null
+      - role       = "edrina-stratacase-lambda-execution-role" -> null
+    }
+
+  # aws_lambda_function.triage will be destroyed
+  - resource "aws_lambda_function" "triage" {
+      - architectures                  = [
+          - "x86_64",
+        ] -> null
+      - arn                            = "arn:aws:lambda:ap-southeast-2:650694420923:function:stratacase-triage" -> null
+      - code_sha256                    = "G0BT9uFtOCRLCbcE5hB5j28atc027HOERYqvsVVI9fM=" -> null
+      - filename                       = "../lambda/triage.zip" -> null
+      - function_name                  = "stratacase-triage" -> null
+      - handler                        = "triage.handler" -> null
+      - id                             = "stratacase-triage" -> null
+      - invoke_arn                     = "arn:aws:apigateway:ap-southeast-2:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-southeast-2:650694420923:function:stratacase-triage/invocations" -> null
+      - last_modified                  = "2026-12-01T08:41:00.000+0000" -> null
+      - layers                         = [] -> null
+      - memory_size                    = 128 -> null
+      - package_type                   = "Zip" -> null
+      - publish                        = false -> null
+      - qualified_arn                  = "arn:aws:lambda:ap-southeast-2:650694420923:function:stratacase-triage:$LATEST" -> null
+      - qualified_invoke_arn           = "arn:aws:apigateway:ap-southeast-2:lambda:path/2015-03-31/functions/arn:aws:lambda:ap-southeast-2:650694420923:function:stratacase-triage:$LATEST/invocations" -> null
+      - region                         = "ap-southeast-2" -> null
+      - reserved_concurrent_executions = -1 -> null
+      - response_streaming_invoke_arn  = "arn:aws:apigateway:ap-southeast-2:lambda:path/2021-11-15/functions/arn:aws:lambda:ap-southeast-2:650694420923:function:stratacase-triage/response-streaming-invocations" -> null
+      - role                           = "arn:aws:iam::650694420923:role/edrina-stratacase-lambda-execution-role" -> null
+      - runtime                        = "python3.12" -> null
+      - skip_destroy                   = false -> null
+      - source_code_hash               = "G0BT9uFtOCRLCbcE5hB5j28atc027HOERYqvsVVI9fM=" -> null
+      - source_code_size               = 2381 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {} -> null
+      - timeout                        = 60 -> null
+      - version                        = "$LATEST" -> null
+        # (7 unchanged attributes hidden)
+
+      - environment {
+          - variables = {
+              - "KNOWLEDGE_BASE_ID" = "TOC1RBHEWP"
+              - "LOG_GROUP"         = "/ecs/stratacase"
+              - "MODEL_ID"          = "au.anthropic.claude-haiku-4-5-20251001-v1:0"
+              - "SNS_TOPIC_ARN"     = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage"
+            } -> null
+        }
+
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/stratacase-triage" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+    }
+
+  # aws_lambda_permission.cloudwatch_logs will be destroyed
+  - resource "aws_lambda_permission" "cloudwatch_logs" {
+      - action              = "lambda:InvokeFunction" -> null
+      - function_name       = "stratacase-triage" -> null
+      - id                  = "AllowInvokeFromCloudWatchLogs" -> null
+      - principal           = "logs.amazonaws.com" -> null
+      - region              = "ap-southeast-2" -> null
+      - source_arn          = "arn:aws:logs:ap-southeast-2:650694420923:log-group:/ecs/stratacase:*" -> null
+      - statement_id        = "AllowInvokeFromCloudWatchLogs" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # aws_lb.stratacase will be destroyed
+  - resource "aws_lb" "stratacase" {
+      - arn                                                          = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:loadbalancer/app/edrina-stratacase-lb/771c29bebf529017" -> null
+      - arn_suffix                                                   = "app/edrina-stratacase-lb/771c29bebf529017" -> null
+      - client_keep_alive                                            = 3600 -> null
+      - desync_mitigation_mode                                       = "defensive" -> null
+      - dns_name                                                     = "edrina-stratacase-lb-952484048.ap-southeast-2.elb.amazonaws.com" -> null
+      - drop_invalid_header_fields                                   = false -> null
+      - enable_cross_zone_load_balancing                             = true -> null
+      - enable_deletion_protection                                   = false -> null
+      - enable_http2                                                 = true -> null
+      - enable_tls_version_and_cipher_suite_headers                  = false -> null
+      - enable_waf_fail_open                                         = false -> null
+      - enable_xff_client_port                                       = false -> null
+      - enable_zonal_shift                                           = false -> null
+      - id                                                           = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:loadbalancer/app/edrina-stratacase-lb/771c29bebf529017" -> null
+      - idle_timeout                                                 = 60 -> null
+      - internal                                                     = false -> null
+      - ip_address_type                                              = "ipv4" -> null
+      - load_balancer_type                                           = "application" -> null
+      - name                                                         = "edrina-stratacase-lb" -> null
+      - preserve_host_header                                         = false -> null
+      - region                                                       = "ap-southeast-2" -> null
+      - security_groups                                              = [
+          - "sg-00dbef831e4c6b2bb",
+        ] -> null
+      - subnets                                                      = [
+          - "subnet-05803b2bbcc749c99",
+          - "subnet-0b81ecda18f31fdbf",
+        ] -> null
+      - tags                                                         = {} -> null
+      - tags_all                                                     = {} -> null
+      - vpc_id                                                       = "vpc-0e14241d58ebfbb28" -> null
+      - xff_header_processing_mode                                   = "append" -> null
+      - zone_id                                                      = "Z1GM3OXH4ZPM65" -> null
+        # (3 unchanged attributes hidden)
+
+      - access_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - connection_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - health_check_logs {
+          - enabled = false -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - subnet_mapping {
+          - subnet_id            = "subnet-05803b2bbcc749c99" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-0b81ecda18f31fdbf" -> null
+            # (4 unchanged attributes hidden)
+        }
+    }
+
+  # aws_lb_listener.stratacase will be destroyed
+  - resource "aws_lb_listener" "stratacase" {
+      - arn                                                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:listener/app/edrina-stratacase-lb/771c29bebf529017/580b2df69caab1ea" -> null
+      - id                                                                  = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:listener/app/edrina-stratacase-lb/771c29bebf529017/580b2df69caab1ea" -> null
+      - load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:loadbalancer/app/edrina-stratacase-lb/771c29bebf529017" -> null
+      - port                                                                = 80 -> null
+      - protocol                                                            = "HTTP" -> null
+      - region                                                              = "ap-southeast-2" -> null
+      - routing_http_response_server_enabled                                = true -> null
+      - tags                                                                = {} -> null
+      - tags_all                                                            = {} -> null
+        # (11 unchanged attributes hidden)
+
+      - default_action {
+          - order            = 1 -> null
+          - target_group_arn = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:targetgroup/edrina-stratacase-alb-tg/769f7b4399b72bf6" -> null
+          - type             = "forward" -> null
+        }
+    }
+
+  # aws_lb_target_group.stratacase will be destroyed
+  - resource "aws_lb_target_group" "stratacase" {
+      - arn                                = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:targetgroup/edrina-stratacase-alb-tg/769f7b4399b72bf6" -> null
+      - arn_suffix                         = "targetgroup/edrina-stratacase-alb-tg/769f7b4399b72bf6" -> null
+      - deregistration_delay               = "300" -> null
+      - id                                 = "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:targetgroup/edrina-stratacase-alb-tg/769f7b4399b72bf6" -> null
+      - ip_address_type                    = "ipv4" -> null
+      - lambda_multi_value_headers_enabled = false -> null
+      - load_balancer_arns                 = [
+          - "arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:loadbalancer/app/edrina-stratacase-lb/771c29bebf529017",
+        ] -> null
+      - load_balancing_algorithm_type      = "round_robin" -> null
+      - load_balancing_anomaly_mitigation  = "off" -> null
+      - load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" -> null
+      - name                               = "edrina-stratacase-alb-tg" -> null
+      - port                               = 8080 -> null
+      - protocol                           = "HTTP" -> null
+      - protocol_version                   = "HTTP1" -> null
+      - proxy_protocol_v2                  = false -> null
+      - region                             = "ap-southeast-2" -> null
+      - slow_start                         = 0 -> null
+      - tags                               = {} -> null
+      - tags_all                           = {} -> null
+      - target_control_port                = 0 -> null
+      - target_type                        = "ip" -> null
+      - vpc_id                             = "vpc-0e14241d58ebfbb28" -> null
+        # (1 unchanged attribute hidden)
+
+      - health_check {
+          - enabled             = true -> null
+          - healthy_threshold   = 2 -> null
+          - interval            = 30 -> null
+          - matcher             = "200" -> null
+          - path                = "/health" -> null
+          - port                = "traffic-port" -> null
+          - protocol            = "HTTP" -> null
+          - timeout             = 5 -> null
+          - unhealthy_threshold = 2 -> null
+        }
+
+      - stickiness {
+          - cookie_duration = 86400 -> null
+          - enabled         = false -> null
+          - type            = "lb_cookie" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - target_failover {}
+
+      - target_group_health {
+          - dns_failover {
+              - minimum_healthy_targets_count      = "1" -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+          - unhealthy_state_routing {
+              - minimum_healthy_targets_count      = 1 -> null
+              - minimum_healthy_targets_percentage = "off" -> null
+            }
+        }
+
+      - target_health_state {}
+    }
+
+  # aws_s3_bucket.runbooks will be destroyed
+  - resource "aws_s3_bucket" "runbooks" {
+      - arn                         = "arn:aws:s3:::edrina-stratacase-runbooks" -> null
+      - bucket                      = "edrina-stratacase-runbooks" -> null
+      - bucket_domain_name          = "edrina-stratacase-runbooks.s3.amazonaws.com" -> null
+      - bucket_region               = "ap-southeast-2" -> null
+      - bucket_regional_domain_name = "edrina-stratacase-runbooks.s3.ap-southeast-2.amazonaws.com" -> null
+      - force_destroy               = true -> null
+      - hosted_zone_id              = "Z1WCIGYICN2BYD" -> null
+      - id                          = "edrina-stratacase-runbooks" -> null
+      - object_lock_enabled         = false -> null
+      - region                      = "ap-southeast-2" -> null
+      - request_payer               = "BucketOwner" -> null
+      - tags                        = {} -> null
+      - tags_all                    = {} -> null
+        # (3 unchanged attributes hidden)
+
+      - grant {
+          - id          = "62f97bd5e5080b45f1ca5553a1d6b0be4a747ed8a667ec6b168c0bb66b9ff48e" -> null
+          - permissions = [
+              - "FULL_CONTROL",
+            ] -> null
+          - type        = "CanonicalUser" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - server_side_encryption_configuration {
+          - rule {
+              - bucket_key_enabled = false -> null
+
+              - apply_server_side_encryption_by_default {
+                  - sse_algorithm     = "AES256" -> null
+                    # (1 unchanged attribute hidden)
+                }
+            }
+        }
+
+      - versioning {
+          - enabled    = false -> null
+          - mfa_delete = false -> null
+        }
+    }
+
+  # aws_s3vectors_index.runbooks will be destroyed
+  - resource "aws_s3vectors_index" "runbooks" {
+      - creation_time            = "2026-11-28T05:28:28Z" -> null
+      - data_type                = "float32" -> null
+      - dimension                = 1024 -> null
+      - distance_metric          = "cosine" -> null
+      - encryption_configuration = [
+          - {
+              - sse_type = "AES256"
+            },
+        ] -> null
+      - index_arn                = "arn:aws:s3vectors:ap-southeast-2:650694420923:bucket/edrina-stratacase-s3-vector/index/edrina-stratacase-runbooks-index" -> null
+      - index_name               = "edrina-stratacase-runbooks-index" -> null
+      - region                   = "ap-southeast-2" -> null
+      - tags_all                 = {} -> null
+      - vector_bucket_name       = "edrina-stratacase-s3-vector" -> null
+    }
+
+  # aws_s3vectors_vector_bucket.runbooks will be destroyed
+  - resource "aws_s3vectors_vector_bucket" "runbooks" {
+      - creation_time            = "2026-11-28T05:28:27Z" -> null
+      - encryption_configuration = [
+          - {
+              - sse_type = "AES256"
+            },
+        ] -> null
+      - force_destroy            = false -> null
+      - region                   = "ap-southeast-2" -> null
+      - tags_all                 = {} -> null
+      - vector_bucket_arn        = "arn:aws:s3vectors:ap-southeast-2:650694420923:bucket/edrina-stratacase-s3-vector" -> null
+      - vector_bucket_name       = "edrina-stratacase-s3-vector" -> null
+    }
+
+  # aws_security_group.alb will be destroyed
+  - resource "aws_security_group" "alb" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:650694420923:security-group/sg-00dbef831e4c6b2bb" -> null
+      - description            = "Allow HTTP from the internet" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-00dbef831e4c6b2bb" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 80
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 80
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - name                   = "edrina-stratacase-alb-sg" -> null
+      - owner_id               = "650694420923" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {} -> null
+      - vpc_id                 = "vpc-0e14241d58ebfbb28" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.ecs will be destroyed
+  - resource "aws_security_group" "ecs" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:650694420923:security-group/sg-0f3cb5ab6d28ee69a" -> null
+      - description            = "Allow traffic from ALB only" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - id                     = "sg-0f3cb5ab6d28ee69a" -> null
+      - ingress                = [
+          - {
+              - cidr_blocks      = []
+              - from_port        = 8080
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "tcp"
+              - security_groups  = [
+                  - "sg-00dbef831e4c6b2bb",
+                ]
+              - self             = false
+              - to_port          = 8080
+                # (1 unchanged attribute hidden)
+            },
+        ] -> null
+      - name                   = "edrina-stratacase-ecs-sg" -> null
+      - owner_id               = "650694420923" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {} -> null
+      - tags_all               = {} -> null
+      - vpc_id                 = "vpc-0e14241d58ebfbb28" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_sns_topic.triage will be destroyed
+  - resource "aws_sns_topic" "triage" {
+      - application_success_feedback_sample_rate = 0 -> null
+      - arn                                      = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage" -> null
+      - content_based_deduplication              = false -> null
+      - fifo_topic                               = false -> null
+      - firehose_success_feedback_sample_rate    = 0 -> null
+      - http_success_feedback_sample_rate        = 0 -> null
+      - id                                       = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage" -> null
+      - lambda_success_feedback_sample_rate      = 0 -> null
+      - name                                     = "edrina-stratacase-triage" -> null
+      - owner                                    = "650694420923" -> null
+      - policy                                   = jsonencode(
+            {
+              - Id        = "__default_policy_ID"
+              - Statement = [
+                  - {
+                      - Action    = [
+                          - "SNS:GetTopicAttributes",
+                          - "SNS:SetTopicAttributes",
+                          - "SNS:AddPermission",
+                          - "SNS:RemovePermission",
+                          - "SNS:DeleteTopic",
+                          - "SNS:Subscribe",
+                          - "SNS:ListSubscriptionsByTopic",
+                          - "SNS:Publish",
+                        ]
+                      - Condition = {
+                          - StringEquals = {
+                              - "AWS:SourceOwner" = "650694420923"
+                            }
+                        }
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - AWS = "*"
+                        }
+                      - Resource  = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage"
+                      - Sid       = "__default_statement_ID"
+                    },
+                ]
+              - Version   = "2008-10-17"
+            }
+        ) -> null
+      - region                                   = "ap-southeast-2" -> null
+      - signature_version                        = 0 -> null
+      - sqs_success_feedback_sample_rate         = 0 -> null
+      - tags                                     = {} -> null
+      - tags_all                                 = {} -> null
+        # (18 unchanged attributes hidden)
+    }
+
+  # aws_sns_topic_subscription.triage will be destroyed
+  - resource "aws_sns_topic_subscription" "triage" {
+      - arn                             = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage:0c4bbbdf-83e9-4b92-9871-df5bb37a2526" -> null
+      - confirmation_timeout_in_minutes = 1 -> null
+      - confirmation_was_authenticated  = false -> null
+      - endpoint                        = "lish.edrina@hotmail.com" -> null
+      - endpoint_auto_confirms          = false -> null
+      - id                              = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage:0c4bbbdf-83e9-4b92-9871-df5bb37a2526" -> null
+      - owner_id                        = "650694420923" -> null
+      - pending_confirmation            = false -> null
+      - protocol                        = "email" -> null
+      - raw_message_delivery            = false -> null
+      - region                          = "ap-southeast-2" -> null
+      - topic_arn                       = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage" -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_default_network_acl.this[0] will be destroyed
+  - resource "aws_default_network_acl" "this" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:650694420923:network-acl/acl-086695df437270b22" -> null
+      - default_network_acl_id = "acl-086695df437270b22" -> null
+      - id                     = "acl-086695df437270b22" -> null
+      - owner_id               = "650694420923" -> null
+      - region                 = "ap-southeast-2" -> null
+      - subnet_ids             = [
+          - "subnet-01f39914a1d99fbda",
+          - "subnet-05156b0e23ea109f4",
+          - "subnet-05803b2bbcc749c99",
+          - "subnet-0b81ecda18f31fdbf",
+        ] -> null
+      - tags                   = {
+          - "Name" = "edrina-stratacase-vpc-default"
+        } -> null
+      - tags_all               = {
+          - "Name" = "edrina-stratacase-vpc-default"
+        } -> null
+      - vpc_id                 = "vpc-0e14241d58ebfbb28" -> null
+
+      - egress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - egress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - ingress {
+          - action          = "allow" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - ipv6_cidr_block = "::/0" -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 101 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+      - ingress {
+          - action          = "allow" -> null
+          - cidr_block      = "0.0.0.0/0" -> null
+          - from_port       = 0 -> null
+          - icmp_code       = 0 -> null
+          - icmp_type       = 0 -> null
+          - protocol        = "-1" -> null
+          - rule_no         = 100 -> null
+          - to_port         = 0 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # module.vpc.aws_default_route_table.default[0] will be destroyed
+  - resource "aws_default_route_table" "default" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:650694420923:route-table/rtb-0b1cc13de9de97b8a" -> null
+      - default_route_table_id = "rtb-0b1cc13de9de97b8a" -> null
+      - id                     = "rtb-0b1cc13de9de97b8a" -> null
+      - owner_id               = "650694420923" -> null
+      - propagating_vgws       = [] -> null
+      - region                 = "ap-southeast-2" -> null
+      - route                  = [] -> null
+      - tags                   = {
+          - "Name" = "edrina-stratacase-vpc-default"
+        } -> null
+      - tags_all               = {
+          - "Name" = "edrina-stratacase-vpc-default"
+        } -> null
+      - vpc_id                 = "vpc-0e14241d58ebfbb28" -> null
+
+      - timeouts {
+          - create = "5m" -> null
+          - update = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_default_security_group.this[0] will be destroyed
+  - resource "aws_default_security_group" "this" {
+      - arn                    = "arn:aws:ec2:ap-southeast-2:650694420923:security-group/sg-0b72a35a656bb4744" -> null
+      - description            = "default VPC security group" -> null
+      - egress                 = [] -> null
+      - id                     = "sg-0b72a35a656bb4744" -> null
+      - ingress                = [] -> null
+      - name                   = "default" -> null
+      - owner_id               = "650694420923" -> null
+      - region                 = "ap-southeast-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "edrina-stratacase-vpc-default"
+        } -> null
+      - tags_all               = {
+          - "Name" = "edrina-stratacase-vpc-default"
+        } -> null
+      - vpc_id                 = "vpc-0e14241d58ebfbb28" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_eip.nat[0] will be destroyed
+  - resource "aws_eip" "nat" {
+      - allocation_id            = "eipalloc-0a58fd4c331a81737" -> null
+      - arn                      = "arn:aws:ec2:ap-southeast-2:650694420923:elastic-ip/eipalloc-0a58fd4c331a81737" -> null
+      - association_id           = "eipassoc-0907b343995218371" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0a58fd4c331a81737" -> null
+      - network_border_group     = "ap-southeast-2" -> null
+      - network_interface        = "eni-04949af0fc7267624" -> null
+      - private_dns              = "ip-10-0-0-178.ap-southeast-2.compute.internal" -> null
+      - private_ip               = "10.0.0.178" -> null
+      - public_dns               = "ec2-3-105-152-236.ap-southeast-2.compute.amazonaws.com" -> null
+      - public_ip                = "3.105.152.236" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "ap-southeast-2" -> null
+      - tags                     = {
+          - "Name" = "edrina-stratacase-vpc-ap-southeast-2a"
+        } -> null
+      - tags_all                 = {
+          - "Name" = "edrina-stratacase-vpc-ap-southeast-2a"
+        } -> null
+        # (5 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_internet_gateway.this[0] will be destroyed
+  - resource "aws_internet_gateway" "this" {
+      - arn      = "arn:aws:ec2:ap-southeast-2:650694420923:internet-gateway/igw-08077c8f3ba4150fb" -> null
+      - id       = "igw-08077c8f3ba4150fb" -> null
+      - owner_id = "650694420923" -> null
+      - region   = "ap-southeast-2" -> null
+      - tags     = {
+          - "Name" = "edrina-stratacase-vpc"
+        } -> null
+      - tags_all = {
+          - "Name" = "edrina-stratacase-vpc"
+        } -> null
+      - vpc_id   = "vpc-0e14241d58ebfbb28" -> null
+    }
+
+  # module.vpc.aws_nat_gateway.this[0] will be destroyed
+  - resource "aws_nat_gateway" "this" {
+      - allocation_id                      = "eipalloc-0a58fd4c331a81737" -> null
+      - association_id                     = "eipassoc-0907b343995218371" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-01b234a8757c32ce4" -> null
+      - network_interface_id               = "eni-04949af0fc7267624" -> null
+      - private_ip                         = "10.0.0.178" -> null
+      - public_ip                          = "3.105.152.236" -> null
+      - region                             = "ap-southeast-2" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-0b81ecda18f31fdbf" -> null
+      - tags                               = {
+          - "Name" = "edrina-stratacase-vpc-ap-southeast-2a"
+        } -> null
+      - tags_all                           = {
+          - "Name" = "edrina-stratacase-vpc-ap-southeast-2a"
+        } -> null
+      - vpc_id                             = "vpc-0e14241d58ebfbb28" -> null
+    }
+
+  # module.vpc.aws_route.private_nat_gateway[0] will be destroyed
+  - resource "aws_route" "private_nat_gateway" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0dad078228f62c54c1080289494" -> null
+      - nat_gateway_id              = "nat-01b234a8757c32ce4" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "ap-southeast-2" -> null
+      - route_table_id              = "rtb-0dad078228f62c54c" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+
+      - timeouts {
+          - create = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_route.public_internet_gateway[0] will be destroyed
+  - resource "aws_route" "public_internet_gateway" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-08077c8f3ba4150fb" -> null
+      - id                          = "r-rtb-0a939ea0ea5ac850c1080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "ap-southeast-2" -> null
+      - route_table_id              = "rtb-0a939ea0ea5ac850c" -> null
+      - state                       = "active" -> null
+        # (13 unchanged attributes hidden)
+
+      - timeouts {
+          - create = "5m" -> null
+        }
+    }
+
+  # module.vpc.aws_route_table.private[0] will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:650694420923:route-table/rtb-0dad078228f62c54c" -> null
+      - id               = "rtb-0dad078228f62c54c" -> null
+      - owner_id         = "650694420923" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-01b234a8757c32ce4"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "edrina-stratacase-vpc-private"
+        } -> null
+      - tags_all         = {
+          - "Name" = "edrina-stratacase-vpc-private"
+        } -> null
+      - vpc_id           = "vpc-0e14241d58ebfbb28" -> null
+    }
+
+  # module.vpc.aws_route_table.public[0] will be destroyed
+  - resource "aws_route_table" "public" {
+      - arn              = "arn:aws:ec2:ap-southeast-2:650694420923:route-table/rtb-0a939ea0ea5ac850c" -> null
+      - id               = "rtb-0a939ea0ea5ac850c" -> null
+      - owner_id         = "650694420923" -> null
+      - propagating_vgws = [] -> null
+      - region           = "ap-southeast-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-08077c8f3ba4150fb"
+                # (11 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Name" = "edrina-stratacase-vpc-public"
+        } -> null
+      - tags_all         = {
+          - "Name" = "edrina-stratacase-vpc-public"
+        } -> null
+      - vpc_id           = "vpc-0e14241d58ebfbb28" -> null
+    }
+
+  # module.vpc.aws_route_table_association.private[0] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-0ff7669a4653856de" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0dad078228f62c54c" -> null
+      - subnet_id      = "subnet-01f39914a1d99fbda" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.private[1] will be destroyed
+  - resource "aws_route_table_association" "private" {
+      - id             = "rtbassoc-090fb0eacb356ccd7" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0dad078228f62c54c" -> null
+      - subnet_id      = "subnet-05156b0e23ea109f4" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[0] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-08a2068bb09e8e342" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0a939ea0ea5ac850c" -> null
+      - subnet_id      = "subnet-0b81ecda18f31fdbf" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_route_table_association.public[1] will be destroyed
+  - resource "aws_route_table_association" "public" {
+      - id             = "rtbassoc-04d7fa4433a76f6ad" -> null
+      - region         = "ap-southeast-2" -> null
+      - route_table_id = "rtb-0a939ea0ea5ac850c" -> null
+      - subnet_id      = "subnet-05803b2bbcc749c99" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # module.vpc.aws_subnet.private[0] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:650694420923:subnet/subnet-01f39914a1d99fbda" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.0.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-01f39914a1d99fbda" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "650694420923" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "edrina-stratacase-vpc-private-ap-southeast-2a"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "edrina-stratacase-vpc-private-ap-southeast-2a"
+        } -> null
+      - vpc_id                                         = "vpc-0e14241d58ebfbb28" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.private[1] will be destroyed
+  - resource "aws_subnet" "private" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:650694420923:subnet/subnet-05156b0e23ea109f4" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.0.3.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-05156b0e23ea109f4" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "650694420923" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "edrina-stratacase-vpc-private-ap-southeast-2b"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "edrina-stratacase-vpc-private-ap-southeast-2b"
+        } -> null
+      - vpc_id                                         = "vpc-0e14241d58ebfbb28" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[0] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:650694420923:subnet/subnet-0b81ecda18f31fdbf" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2a" -> null
+      - availability_zone_id                           = "apse2-az1" -> null
+      - cidr_block                                     = "10.0.0.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0b81ecda18f31fdbf" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "650694420923" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "edrina-stratacase-vpc-public-ap-southeast-2a"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "edrina-stratacase-vpc-public-ap-southeast-2a"
+        } -> null
+      - vpc_id                                         = "vpc-0e14241d58ebfbb28" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_subnet.public[1] will be destroyed
+  - resource "aws_subnet" "public" {
+      - arn                                            = "arn:aws:ec2:ap-southeast-2:650694420923:subnet/subnet-05803b2bbcc749c99" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "ap-southeast-2b" -> null
+      - availability_zone_id                           = "apse2-az3" -> null
+      - cidr_block                                     = "10.0.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-05803b2bbcc749c99" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "650694420923" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "ap-southeast-2" -> null
+      - tags                                           = {
+          - "Name" = "edrina-stratacase-vpc-public-ap-southeast-2b"
+        } -> null
+      - tags_all                                       = {
+          - "Name" = "edrina-stratacase-vpc-public-ap-southeast-2b"
+        } -> null
+      - vpc_id                                         = "vpc-0e14241d58ebfbb28" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # module.vpc.aws_vpc.this[0] will be destroyed
+  - resource "aws_vpc" "this" {
+      - arn                                  = "arn:aws:ec2:ap-southeast-2:650694420923:vpc/vpc-0e14241d58ebfbb28" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.0.0.0/16" -> null
+      - default_network_acl_id               = "acl-086695df437270b22" -> null
+      - default_route_table_id               = "rtb-0b1cc13de9de97b8a" -> null
+      - default_security_group_id            = "sg-0b72a35a656bb4744" -> null
+      - dhcp_options_id                      = "dopt-0942a370ef7580b91" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0e14241d58ebfbb28" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-0b1cc13de9de97b8a" -> null
+      - owner_id                             = "650694420923" -> null
+      - region                               = "ap-southeast-2" -> null
+      - tags                                 = {
+          - "Name" = "edrina-stratacase-vpc"
+        } -> null
+      - tags_all                             = {
+          - "Name" = "edrina-stratacase-vpc"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 48 to destroy.
+
+Changes to Outputs:
+  - alb_dns_name            = "edrina-stratacase-lb-952484048.ap-southeast-2.elb.amazonaws.com" -> null
+  - alb_url                 = "http://edrina-stratacase-lb-952484048.ap-southeast-2.elb.amazonaws.com" -> null
+  - cloudwatch_log_group    = "/ecs/stratacase" -> null
+  - ecr_repository_url      = "650694420923.dkr.ecr.ap-southeast-2.amazonaws.com/stratacase" -> null
+  - ecs_cluster_name        = "edrina-stratacase-ecs-cluster" -> null
+  - ecs_service_name        = "edrina-stratacase-ecs-service" -> null
+  - github_actions_role_arn = "arn:aws:iam::650694420923:role/edrina-stratacase-github-actions-role" -> null
+  - knowledge_base_id       = "TOC1RBHEWP" -> null
+  - lambda_function_name    = "stratacase-triage" -> null
+  - sns_topic_arn           = "arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage" -> null
+  - vpc_id                  = "vpc-0e14241d58ebfbb28" -> null
+
+Do you really want to destroy all resources?
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  Enter a value: yes
+
+module.vpc.aws_route_table_association.public[1]: Destroying... [id=rtbassoc-04d7fa4433a76f6ad]
+module.vpc.aws_route_table_association.public[0]: Destroying... [id=rtbassoc-08a2068bb09e8e342]
+aws_iam_role_policy.github_actions: Destroying... [id=edrina-stratacase-github-actions-role:edrina-stratacase-github-actions-policy]
+module.vpc.aws_route_table_association.private[0]: Destroying... [id=rtbassoc-0ff7669a4653856de]
+module.vpc.aws_route.private_nat_gateway[0]: Destroying... [id=r-rtb-0dad078228f62c54c1080289494]
+aws_sns_topic_subscription.triage: Destroying... [id=arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage:0c4bbbdf-83e9-4b92-9871-df5bb37a2526]
+module.vpc.aws_route.public_internet_gateway[0]: Destroying... [id=r-rtb-0a939ea0ea5ac850c1080289494]
+aws_ecs_service.stratacase: Destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923:service/edrina-stratacase-ecs-cluster/edrina-stratacase-ecs-service]
+module.vpc.aws_default_network_acl.this[0]: Destroying... [id=acl-086695df437270b22]
+aws_bedrockagent_data_source.runbooks: Destroying... [id=K0U4OGFSCR,TOC1RBHEWP]
+module.vpc.aws_default_network_acl.this[0]: Destruction complete after 0s
+aws_cloudwatch_log_subscription_filter.stratacase: Destroying... [id=cwlsf-1323542671]
+aws_cloudwatch_log_subscription_filter.stratacase: Destruction complete after 1s
+module.vpc.aws_default_route_table.default[0]: Destroying... [id=rtb-0b1cc13de9de97b8a]
+module.vpc.aws_default_route_table.default[0]: Destruction complete after 0s
+module.vpc.aws_default_security_group.this[0]: Destroying... [id=sg-0b72a35a656bb4744]
+module.vpc.aws_default_security_group.this[0]: Destruction complete after 0s
+module.vpc.aws_route_table_association.private[1]: Destroying... [id=rtbassoc-090fb0eacb356ccd7]
+aws_sns_topic_subscription.triage: Destruction complete after 1s
+aws_lambda_permission.cloudwatch_logs: Destroying... [id=AllowInvokeFromCloudWatchLogs]
+module.vpc.aws_route_table_association.public[0]: Destruction complete after 1s
+aws_lambda_permission.cloudwatch_logs: Destruction complete after 0s
+aws_lambda_function.triage: Destroying... [id=stratacase-triage]
+module.vpc.aws_route_table_association.public[1]: Destruction complete after 1s
+module.vpc.aws_route_table_association.private[0]: Destruction complete after 1s
+module.vpc.aws_route_table_association.private[1]: Destruction complete after 0s
+module.vpc.aws_route.public_internet_gateway[0]: Destruction complete after 1s
+module.vpc.aws_route_table.public[0]: Destroying... [id=rtb-0a939ea0ea5ac850c]
+module.vpc.aws_route.private_nat_gateway[0]: Destruction complete after 1s
+module.vpc.aws_route_table.private[0]: Destroying... [id=rtb-0dad078228f62c54c]
+module.vpc.aws_nat_gateway.this[0]: Destroying... [id=nat-01b234a8757c32ce4]
+module.vpc.aws_route_table.public[0]: Destruction complete after 0s
+module.vpc.aws_route_table.private[0]: Destruction complete after 0s
+aws_iam_role_policy.github_actions: Destruction complete after 1s
+aws_iam_role.github_actions: Destroying... [id=edrina-stratacase-github-actions-role]
+aws_iam_role.github_actions: Destruction complete after 1s
+aws_lambda_function.triage: Destruction complete after 5s
+aws_iam_role_policy.lambda_permissions: Destroying... [id=edrina-stratacase-lambda-execution-role:edrina-stratacase-lambda-permissions]
+aws_iam_role_policy_attachment.lambda_execution: Destroying... [id=edrina-stratacase-lambda-execution-role/arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole]
+aws_iam_role_policy.lambda_permissions: Destruction complete after 0s
+aws_sns_topic.triage: Destroying... [id=arn:aws:sns:ap-southeast-2:650694420923:edrina-stratacase-triage]
+aws_sns_topic.triage: Destruction complete after 0s
+aws_iam_role_policy_attachment.lambda_execution: Destruction complete after 1s
+aws_iam_role.lambda_execution: Destroying... [id=edrina-stratacase-lambda-execution-role]
+aws_iam_role.lambda_execution: Destruction complete after 1s
+aws_bedrockagent_data_source.runbooks: Destruction complete after 8s
+aws_bedrockagent_knowledge_base.runbooks: Destroying... [id=TOC1RBHEWP]
+aws_bedrockagent_knowledge_base.runbooks: Destruction complete after 2s
+aws_iam_role_policy.bedrock_kb: Destroying... [id=edrina-stratacase-bedrock-kb-role:edrina-stratacase-bedrock-kb-policy]
+aws_iam_role_policy.bedrock_kb: Destruction complete after 0s
+aws_iam_role.bedrock_kb: Destroying... [id=edrina-stratacase-bedrock-kb-role]
+aws_s3vectors_index.runbooks: Destroying...
+aws_s3_bucket.runbooks: Destroying... [id=edrina-stratacase-runbooks]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 00m10s elapsed]
+aws_s3vectors_index.runbooks: Destruction complete after 1s
+aws_s3vectors_vector_bucket.runbooks: Destroying...
+aws_s3vectors_vector_bucket.runbooks: Destruction complete after 0s
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-01b234a8757c32ce4, 00m10s elapsed]
+aws_iam_role.bedrock_kb: Destruction complete after 1s
+aws_s3_bucket.runbooks: Destruction complete after 1s
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 00m20s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-01b234a8757c32ce4, 00m20s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 00m28s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-01b234a8757c32ce4, 00m28s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 00m38s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-01b234a8757c32ce4, 00m38s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 00m48s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Still destroying... [id=nat-01b234a8757c32ce4, 00m48s elapsed]
+module.vpc.aws_nat_gateway.this[0]: Destruction complete after 48s
+module.vpc.aws_eip.nat[0]: Destroying... [id=eipalloc-0a58fd4c331a81737]
+module.vpc.aws_eip.nat[0]: Destruction complete after -1s
+module.vpc.aws_internet_gateway.this[0]: Destroying... [id=igw-08077c8f3ba4150fb]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 00m56s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 00m10s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 01m06s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 00m20s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 01m16s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 00m28s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 01m24s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 00m38s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 01m34s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 00m48s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 01m44s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 00m56s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 01m52s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 01m06s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 02m02s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 01m16s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 02m12s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 01m24s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 02m20s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 01m34s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 02m30s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 01m44s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 02m40s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 01m52s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 02m48s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 02m02s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 02m58s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 02m12s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 03m08s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 02m20s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 03m16s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 02m30s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 03m26s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 02m40s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 03m36s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 02m48s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 03m44s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 02m58s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 03m54s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 03m08s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 04m04s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 03m16s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 04m12s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 03m26s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 04m22s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 03m36s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 04m32s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 03m44s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 04m40s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 03m54s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 04m50s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 04m04s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 05m00s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 04m12s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 05m08s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 04m22s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 05m18s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 04m32s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 05m28s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 04m40s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 05m36s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 04m50s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 05m46s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 05m00s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 05m56s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 05m07s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 06m04s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 05m17s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 06m14s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 05m27s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 06m24s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 05m35s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 06m31s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 05m45s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 06m41s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 05m55s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 06m51s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 06m03s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 06m59s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 06m13s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 07m09s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 06m23s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 07m19s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 06m31s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 07m27s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 06m41s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 07m37s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 06m51s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 07m47s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 06m59s elapsed]
+aws_ecs_service.stratacase: Still destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923...-cluster/edrina-stratacase-ecs-service, 07m55s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 07m09s elapsed]
+aws_ecs_service.stratacase: Destruction complete after 8m0s
+aws_iam_role_policy_attachment.ecs_execution: Destroying... [id=edrina-stratacase-ecs-execution-role/arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy]
+module.vpc.aws_subnet.private[1]: Destroying... [id=subnet-05156b0e23ea109f4]
+aws_security_group.ecs: Destroying... [id=sg-0f3cb5ab6d28ee69a]
+aws_ecs_cluster.stratacase: Destroying... [id=arn:aws:ecs:ap-southeast-2:650694420923:cluster/edrina-stratacase-ecs-cluster]
+module.vpc.aws_subnet.private[0]: Destroying... [id=subnet-01f39914a1d99fbda]
+aws_lb_listener.stratacase: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:listener/app/edrina-stratacase-lb/771c29bebf529017/580b2df69caab1ea]
+aws_ecs_task_definition.stratacase: Destroying... [id=edrina-stratacase]
+aws_ecs_task_definition.stratacase: Destruction complete after 1s
+aws_ecr_repository.stratacase: Destroying... [id=stratacase]
+aws_cloudwatch_log_group.stratacase: Destroying... [id=/ecs/stratacase]
+aws_ecs_cluster.stratacase: Destruction complete after 1s
+aws_lb_listener.stratacase: Destruction complete after 1s
+aws_lb.stratacase: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:loadbalancer/app/edrina-stratacase-lb/771c29bebf529017]
+aws_lb_target_group.stratacase: Destroying... [id=arn:aws:elasticloadbalancing:ap-southeast-2:650694420923:targetgroup/edrina-stratacase-alb-tg/769f7b4399b72bf6]
+aws_cloudwatch_log_group.stratacase: Destruction complete after 0s
+aws_lb_target_group.stratacase: Destruction complete after 0s
+aws_ecr_repository.stratacase: Destruction complete after 0s
+module.vpc.aws_subnet.private[1]: Destruction complete after 1s
+module.vpc.aws_subnet.private[0]: Destruction complete after 1s
+aws_security_group.ecs: Destruction complete after 1s
+aws_iam_role_policy_attachment.ecs_execution: Destruction complete after 1s
+aws_iam_role.ecs_execution: Destroying... [id=edrina-stratacase-ecs-execution-role]
+aws_iam_role.ecs_execution: Destruction complete after 1s
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 07m19s elapsed]
+aws_lb.stratacase: Still destroying... [id=arn:aws:elasticloadbalancing:ap-southea.../edrina-stratacase-lb/771c29bebf529017, 00m10s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Still destroying... [id=igw-08077c8f3ba4150fb, 07m27s elapsed]
+aws_lb.stratacase: Still destroying... [id=arn:aws:elasticloadbalancing:ap-southea.../edrina-stratacase-lb/771c29bebf529017, 00m18s elapsed]
+module.vpc.aws_internet_gateway.this[0]: Destruction complete after 7m36s
+aws_lb.stratacase: Destruction complete after 24s
+module.vpc.aws_subnet.public[0]: Destroying... [id=subnet-0b81ecda18f31fdbf]
+module.vpc.aws_subnet.public[1]: Destroying... [id=subnet-05803b2bbcc749c99]
+aws_security_group.alb: Destroying... [id=sg-00dbef831e4c6b2bb]
+module.vpc.aws_subnet.public[1]: Destruction complete after 1s
+module.vpc.aws_subnet.public[0]: Destruction complete after 1s
+aws_security_group.alb: Destruction complete after 1s
+module.vpc.aws_vpc.this[0]: Destroying... [id=vpc-0e14241d58ebfbb28]
+module.vpc.aws_vpc.this[0]: Destruction complete after 0s
+
+Destroy complete! Resources: 48 destroyed.

@@ -139,7 +139,7 @@ For category, choose database, config, dependency,
 infrastructure or unknown.
 For runbook, return the file path of the single most relevant
 runbook used, or null if none is relevant.
-For confidence, choose high, medium or low.
+For confidence, choose high, medium or low. If runbook is null, confidence MUST be low.
 For occurrences_last_10_min, use the supplied error_count exactly.
 
 {{
@@ -158,13 +158,11 @@ For occurrences_last_10_min, use the supplied error_count exactly.
         ]
     )
 
-    # Inspect the Bedrock response.
     content_blocks = model_response["output"]["message"]["content"]
 
     print("Bedrock stop reason:", model_response.get("stopReason"))
     print("Bedrock content blocks:", json.dumps(content_blocks))
 
-    # Extract text from the response.
     text_blocks = [
         block["text"]
         for block in content_blocks
@@ -176,12 +174,10 @@ For occurrences_last_10_min, use the supplied error_count exactly.
 
     response_text = text_blocks[0].strip()
 
-    # Remove Markdown code fences if Claude includes them.
     if response_text.startswith("```"):
         response_text = response_text.replace("```json", "", 1)
         response_text = response_text.replace("```", "").strip()
 
-    # Convert Claude's response into a Python dictionary.
     try:
         triage_json = json.loads(response_text)
 
@@ -189,7 +185,6 @@ For occurrences_last_10_min, use the supplied error_count exactly.
         print("Invalid Claude JSON response:", repr(response_text))
         raise
 
-    # Check that the expected fields exist.
     required_fields = [
         "severity",
         "category",
@@ -210,8 +205,14 @@ For occurrences_last_10_min, use the supplied error_count exactly.
             f"Claude response is missing fields: {missing_fields}"
         )
 
-    return triage_json
+    if error_type == "OSError":
+        triage_json["runbook"] = None
+        triage_json["confidence"] = "low"
 
+    elif triage_json["runbook"] is None:
+        triage_json["confidence"] = "low"
+
+    return triage_json
 
 def publish_triage_json(triage_json, error_type):
     message_subject = (

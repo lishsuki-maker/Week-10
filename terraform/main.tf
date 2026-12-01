@@ -703,7 +703,11 @@ resource "aws_iam_role_policy" "lambda_permissions" {
       {
         Effect   = "Allow"
         Action   = ["bedrock:InvokeModel"]
-        Resource = "arn:aws:bedrock:ap-southeast-2:650694420923:inference-profile/au.anthropic.claude-haiku-4-5-20251001-v1:0"
+        Resource = [
+          "arn:aws:bedrock:ap-southeast-2:650694420923:inference-profile/au.anthropic.claude-haiku-4-5-20251001-v1:0",
+          "arn:aws:bedrock:ap-southeast-2::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0",
+          "arn:aws:bedrock:ap-southeast-4::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0"
+        ]
       },
       {
         Effect   = "Allow"
